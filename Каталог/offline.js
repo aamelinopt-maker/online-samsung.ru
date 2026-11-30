@@ -9,7 +9,7 @@ ready(() => {
   const cartUrl = 'https://online-samsung.ru/cart';
   const productsById = new Map(products.map(p=>[p.id,p]));
   const grid = $('.catalog__grid');
-  const pageSize = Number(grid.dataset.pageSize) || 18;
+  const pageSize = Number(grid.dataset.pageSize) || 21;
   const pager = $('.pager--load-more');
   const saved = (() => { try { return JSON.parse(localStorage.getItem('offline-samsung-catalog-v1')) || {}; } catch { return {}; } })();
   const state = { facets: new Map(), min: 21990, max: 254990, sort: 'default', limit: pageSize, query: '', cart: {}, favorites: new Set(saved.favorites || []), compare: new Set(saved.compare || []) };
