@@ -170,6 +170,10 @@
   function syncMobilePurchase() {
     mobilePrice.textContent = mainPrice.textContent.trim();
     mobileBuy.disabled = mainBuy.disabled;
+    const label=mainBuy.textContent.trim();
+    if(mobileBuy.textContent!==label)mobileBuy.textContent=label;
+    const clone=priceHeader.querySelector('.clone-product-buy__submit-btn');
+    if(clone&&clone.textContent.trim()!==label)clone.textContent=label;
   }
   function updateMobileDockVisibility() {
     const keyboardOpen = window.visualViewport && window.visualViewport.height < innerHeight * .75;
@@ -185,7 +189,7 @@
   mobileDock.prepend(mobilePurchase);
   const purchaseObserver = new MutationObserver(syncMobilePurchase);
   purchaseObserver.observe(mainPrice, {subtree: true, childList: true, characterData: true});
-  purchaseObserver.observe(mainBuy, {attributes: true, attributeFilter: ['disabled']});
+  purchaseObserver.observe(mainBuy, {attributes: true, attributeFilter: ['disabled'],childList:true,subtree:true,characterData:true});
   new ResizeObserver(() => {
     document.documentElement.style.setProperty('--client-mobile-dock-height', `${mobileDock.offsetHeight}px`);
   }).observe(mobileDock);
@@ -570,4 +574,31 @@
     const control = e.target.closest('[data-client-action][role="button"]');
     if (control && (e.key === 'Enter' || e.key === ' ')) {e.preventDefault();control.click();}
   });
+})();
+
+/* Scroll hints for mobile tab rows; native swipe and keyboard tabs stay active. */
+(() => {
+ const start=()=>{
+  const mobile=matchMedia('(max-width:767px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  document.querySelectorAll('.bookmark__tabs-list,#new .m-tablist,#hits .m-tablist').forEach((list,index)=>{
+   if(list.parentElement.classList.contains('client-scroll-hints'))return;
+   const wrap=document.createElement('div');wrap.className='client-scroll-hints';
+   if(list.matches('.bookmark__tabs-list'))wrap.classList.add('client-product-tabs-scroll');
+   list.before(wrap);wrap.append(list);if(!list.id)list.id='client-scroll-tabs-'+index;
+   const prev=document.createElement('button');prev.className='client-scroll-hint client-scroll-hint-prev';
+   const next=document.createElement('button');next.className='client-scroll-hint client-scroll-hint-next';
+   for(const [button,direction,label] of [[prev,-1,'влево'],[next,1,'вправо']]){
+    button.type='button';button.hidden=true;button.setAttribute('aria-label','Прокрутить вкладки '+label);button.setAttribute('aria-controls',list.id);
+    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(direction<0?'m14 5-7 7 7 7':'m10 5 7 7-7 7')+'"/></svg>';
+    button.addEventListener('click',()=>list.scrollBy({left:direction*Math.max(120,list.clientWidth*.7),behavior:reduced.matches?'instant':'smooth'}));wrap.append(button);
+   }
+   let frame;
+   function update(){frame=0;const max=list.scrollWidth-list.clientWidth,active=mobile.matches&&max>2;prev.hidden=!active||list.scrollLeft<=2;next.hidden=!active||list.scrollLeft>=max-2;}
+   function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+   list.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});mobile.addEventListener('change',schedule);
+   new ResizeObserver(schedule).observe(list);new MutationObserver(schedule).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected','hidden','class']});
+   document.fonts.ready.then(schedule);update();
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

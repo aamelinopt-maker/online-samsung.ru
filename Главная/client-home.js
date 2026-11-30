@@ -4,7 +4,9 @@
   const products=window.samsungHomeContent.products;
   const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
   const safe={get(k,f){try{return JSON.parse(localStorage.getItem('samsung-home-offline:'+k))??f;}catch{return f;}},set(k,v){try{localStorage.setItem('samsung-home-offline:'+k,JSON.stringify(v));}catch{}}};
-  const state={cart:safe.get('cart',[]),favorites:safe.get('favorites',[]),compare:safe.get('compare',[])};
+  const cartUrl='https://online-samsung.ru/cart';
+  try{localStorage.removeItem('samsung-home-offline:cart');}catch{}
+  const state={cart:[],favorites:safe.get('favorites',[]),compare:safe.get('compare',[])};
   Object.keys(state).forEach(k=>{if(!Array.isArray(state[k]))state[k]=[];});
   const currentProducts=new Map(Object.values(products).map(product=>[product.id,product]));
   Object.keys(state).forEach(key=>{state[key]=state[key].filter(product=>product&&currentProducts.has(product.id)).map(product=>({...currentProducts.get(product.id),...(key==='cart'?{quantity:Math.max(1,Math.trunc(Number(product.quantity)||1))}:{})}));});
@@ -24,9 +26,17 @@
       const count=el.dataset.count==='cart'?state.cart.reduce((n,p)=>n+(p.quantity||1),0):state[el.dataset.count].length;
       el.textContent=count;el.hidden=!count;
     });
-    renderMiniCart();
+    $$('[data-add],[data-cart-product]').forEach(original=>{
+      let button=original;const key=button.dataset.add||button.dataset.cartProduct,p=products[key];
+      const selected=state.cart.some(item=>item.url===p.url),tag=selected?'a':'button';
+      if(button.localName!==tag){const replacement=document.createElement(tag);for(const attr of button.attributes)replacement.setAttribute(attr.name,attr.value);replacement.innerHTML=button.innerHTML;button.replaceWith(replacement);button=replacement;}
+      if(selected){button.href=cartUrl;button.dataset.cartProduct=key;button.removeAttribute('data-add');button.removeAttribute('type');}
+      else{button.type='button';button.dataset.add=key;button.removeAttribute('data-cart-product');button.removeAttribute('href');}
+      button.setAttribute('aria-label',(selected?'Перейти в корзину: ':'Добавить в локальную корзину: ')+p.title);
+      const label=$('span',button);if(label)label.textContent=selected?'Перейти в корзину':'В корзину';
+    });
   }
-  function save(){Object.entries(state).forEach(([k,v])=>safe.set(k,v));sync();}
+  function save(){['favorites','compare'].forEach(key=>safe.set(key,state[key]));sync();}
   function show(title,body){
     if(!modal){
       modal=document.createElement('dialog');modal.id='client-dialog';modal.className='client-dialog';modal.setAttribute('aria-labelledby','client-dialog-title');
@@ -48,77 +58,50 @@
     return modal;
   }
   function productImage(p,alt=p.title){return '<img src="'+escape(p.thumbnail||p.image)+'" width="105" height="120" loading="lazy" decoding="async" alt="'+escape(alt)+'">';}
-  const cartTrigger = $('.nav-actions [data-cart-open]');
-  const cartAnchor = document.createElement('div');
-  cartAnchor.className = 'client-cart-anchor';
-  const miniCart = document.createElement('div');
-  miniCart.className = 'client-mini-cart';
-  miniCart.id = 'client-mini-cart';
-  miniCart.hidden = true;
-  miniCart.innerHTML = `
-    <div class="client-mini-cart-card" role="region" aria-label="Мини-корзина">
-      <ul class="client-mini-cart-items"></ul>
-      <div class="client-mini-cart-total"><span>Общая стоимость</span><strong></strong></div>
-      <div class="client-mini-cart-actions"><a class="client-mini-cart-link" href="${escape(cartTrigger.href)}">В корзину</a></div>
-    </div>`;
-  cartTrigger.before(cartAnchor);
-  cartAnchor.append(cartTrigger, miniCart);
-  cartTrigger.setAttribute('aria-controls', miniCart.id);
-  const cartMoney = new Intl.NumberFormat('ru-RU');
-  let cartCloseTimer;
-
-  function closeMiniCart() {
-    clearTimeout(cartCloseTimer);
-    miniCart.hidden = true;
-    cartTrigger.setAttribute('aria-expanded', 'false');
+  $$('[data-cart-open],a[href="https://online-samsung.ru/cart"]').forEach(link=>{
+    link.href=cartUrl;link.setAttribute('data-cart-open','');
+    ['aria-controls','aria-expanded','aria-haspopup'].forEach(name=>link.removeAttribute(name));
+  });
+  const cartTrigger=$('.nav-actions [data-cart-open]'),cartAnchor=document.createElement('div');
+  cartAnchor.className='client-cart-anchor';cartTrigger.before(cartAnchor);cartAnchor.append(cartTrigger);
+  const feedback=document.createElement('div');feedback.className='offline-toast';feedback.setAttribute('role','status');document.body.append(feedback);let feedbackTimer;
+  function notify(text){feedback.textContent=text;feedback.classList.add('is-visible');clearTimeout(feedbackTimer);feedbackTimer=setTimeout(()=>feedback.classList.remove('is-visible'),3500);}
+  const cartNotice=document.createElement('aside');cartNotice.className='catalog-cart-notice';cartNotice.hidden=true;cartNotice.setAttribute('aria-label','Товар добавлен в корзину');document.body.append(cartNotice);
+  let cartNoticeTimer,cartNoticeHideTimer;
+  function positionCartNotice(){if(cartNotice.hidden)return;const header=$('.site-header'),edge=header?.getBoundingClientRect().bottom||0;cartNotice.style.setProperty('--catalog-notice-top',Math.max(innerWidth<=600?16:24,edge>0?edge+16:0)+'px');}
+  function dismissCartNotice(){clearTimeout(cartNoticeTimer);clearTimeout(cartNoticeHideTimer);cartNotice.classList.remove('is-visible');cartNoticeHideTimer=setTimeout(()=>{cartNotice.hidden=true;},220);}
+  function scheduleCartNotice(){clearTimeout(cartNoticeTimer);if(cartNotice.matches(':hover')||cartNotice.contains(document.activeElement))return;cartNoticeTimer=setTimeout(dismissCartNotice,7000);}
+  function notifyCart(product){
+    clearTimeout(cartNoticeTimer);clearTimeout(cartNoticeHideTimer);
+    cartNotice.innerHTML=`<div class="catalog-cart-notice__image"><img src="${escape(product.image)}" width="${product.imageWidth}" height="${product.imageHeight}" alt="" decoding="async"></div><div class="catalog-cart-notice__copy" role="status" aria-live="polite" aria-atomic="true"><h3 class="catalog-cart-notice__title">${escape(product.title)}</h3><p class="catalog-cart-notice__message"><svg aria-hidden="true"><use href="#i-bag"></use></svg><span>Добавлен в <a href="${cartUrl}">корзину</a></span></p></div><button class="catalog-cart-notice__close" type="button" aria-label="Закрыть уведомление"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>`;
+    cartNotice.hidden=false;
+    const box=$('.catalog-cart-notice__image',cartNotice),img=$('img',box),bounds=product.bounds,w=product.imageWidth,h=product.imageHeight;
+    const base=Math.min(box.clientWidth/w,box.clientHeight/h),scale=Math.min(box.clientWidth*.9/((bounds[2]-bounds[0])*base),box.clientHeight*.9/((bounds[3]-bounds[1])*base),5,1/base);
+    img.style.transform=`translate(${(w/2-(bounds[0]+bounds[2])/2)*base*scale}px,${(h/2-(bounds[1]+bounds[3])/2)*base*scale}px) scale(${scale})`;
+    positionCartNotice();cartNotice.classList.add('is-visible');scheduleCartNotice();
   }
-
-  function openMiniCart() {
-    clearTimeout(cartCloseTimer);
-    if (!state.cart.length) return;
-    miniCart.hidden = false;
-    cartTrigger.setAttribute('aria-expanded', 'true');
-  }
-
-  function renderMiniCart() {
-    $('.client-mini-cart-items', miniCart).innerHTML = state.cart.map(product =>
-      `<li class="client-mini-cart-item"><a href="${escape(product.url)}">${productImage(product, '')}<span>${escape(product.title)}</span></a></li>`
-    ).join('');
-    const total = state.cart.reduce((sum, product) => sum + Number(String(product.price).replace(/\D/g, '')) * product.quantity, 0);
-    $('.client-mini-cart-total strong', miniCart).textContent = `${cartMoney.format(total)} ₽`;
-    if (!state.cart.length) closeMiniCart();
-  }
-
-  cartAnchor.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'touch') openMiniCart();
-  });
-  cartAnchor.addEventListener('pointerleave', () => {
-    clearTimeout(cartCloseTimer);
-    cartCloseTimer = setTimeout(() => {
-      if (!cartAnchor.contains(document.activeElement) && !cartAnchor.matches(':hover')) closeMiniCart();
-    }, 120);
-  });
-  cartAnchor.addEventListener('focusin', event => {
-    if (event.target.matches(':focus-visible')) openMiniCart();
-  });
-  cartAnchor.addEventListener('focusout', event => {
-    if (!cartAnchor.contains(event.relatedTarget) && !cartAnchor.matches(':hover')) closeMiniCart();
-  });
-  cartAnchor.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || miniCart.hidden) return;
-    event.preventDefault();
-    cartTrigger.focus();
-    closeMiniCart();
-  });
-
+  cartNotice.addEventListener('click',e=>{if(e.target.closest('.catalog-cart-notice__close'))dismissCartNotice();});
+  cartNotice.addEventListener('pointerenter',()=>clearTimeout(cartNoticeTimer));cartNotice.addEventListener('pointerleave',scheduleCartNotice);
+  cartNotice.addEventListener('focusin',()=>clearTimeout(cartNoticeTimer));cartNotice.addEventListener('focusout',()=>requestAnimationFrame(scheduleCartNotice));
+  cartNotice.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismissCartNotice();}});
+  document.addEventListener('pointerdown',e=>{if(cartNotice.classList.contains('is-visible')&&!cartNotice.contains(e.target))dismissCartNotice();});
+  let cartNoticeFrame;
+  const scheduleCartNoticePosition=()=>{if(!cartNotice.hidden&&!cartNoticeFrame)cartNoticeFrame=requestAnimationFrame(()=>{cartNoticeFrame=0;positionCartNotice();});};
+  window.addEventListener('scroll',scheduleCartNoticePosition,{passive:true});window.addEventListener('resize',scheduleCartNoticePosition,{passive:true});
   function listView(key){
-    const titles={cart:'Корзина',favorites:'Избранное',compare:'Сравнение'};
-    show(titles[key],(key==='cart'?'<p>Оформление заказа и оплата — на online-samsung.ru.</p>':'')+(state[key].length?state[key].map(p=>'<article class="client-list-row"><a href="'+escape(p.url)+'">'+productImage(p)+'</a><div><h3><a href="'+escape(p.url)+'">'+escape(p.title)+'</a></h3><p class="client-list-price">'+escape(p.price)+'</p><div class="client-list-actions">'+(key==='cart'?'<button data-quantity="-1" data-id="'+escape(p.id)+'" aria-label="Уменьшить количество">−</button><span>'+p.quantity+'</span><button data-quantity="1" data-id="'+escape(p.id)+'" aria-label="Увеличить количество">+</button>':'')+'<button data-remove="'+escape(p.id)+'">Удалить</button></div></div></article>').join(''):'<p>Здесь пока нет товаров.</p>')+'<a class="button button-dark" href="https://online-samsung.ru/" target="_blank" rel="noopener">Открыть магазин <span aria-hidden="true">↗</span></a>');
+    if(key==='cart'){location.assign(cartUrl);return;}
+    const titles={favorites:'Избранное',compare:'Сравнение'};
+    show(titles[key],(state[key].length?state[key].map(p=>'<article class="client-list-row"><a href="'+escape(p.url)+'">'+productImage(p)+'</a><div><h3><a href="'+escape(p.url)+'">'+escape(p.title)+'</a></h3><p class="client-list-price">'+escape(p.price)+'</p><div class="client-list-actions"><button data-remove="'+escape(p.id)+'">Удалить</button></div></div></article>').join(''):'<p>Здесь пока нет товаров.</p>')+'<a class="button button-dark" href="https://online-samsung.ru/" target="_blank" rel="noopener">Открыть магазин <span aria-hidden="true">↗</span></a>');
     $$('[data-remove]',modal).forEach(el=>el.onclick=()=>{state[key]=state[key].filter(p=>p.id!==el.dataset.remove);save();listView(key);});
-    $$('[data-quantity]',modal).forEach(el=>el.onclick=()=>{const p=state.cart.find(p=>p.id===el.dataset.id);p.quantity+=+el.dataset.quantity;state.cart=state.cart.filter(p=>p.quantity>0);save();listView('cart');});
   }
-  function add(p){const found=state.cart.find(x=>x.id===p.id);if(found)found.quantity=(found.quantity||1)+1;else state.cart.push({...p,quantity:1});save();listView('cart');}
-  function toggle(p,key){const found=state[key].some(x=>x.id===p.id);state[key]=found?state[key].filter(x=>x.id!==p.id):[...state[key],p];save();}
+  function add(p,key){
+    if(state.cart.some(item=>item.url===p.url)){location.assign(cartUrl);return;}
+    const card=$('[data-add="'+key+'"]')?.closest('.m-product-card'),visual=card&&$('[data-fit-image]',card),image=visual&&$('img',visual);
+    const w=Number(image?.getAttribute('width'))||1200,h=Number(image?.getAttribute('height'))||800;
+    const notification={...p,image:image?.getAttribute('src')||p.image,imageWidth:w,imageHeight:h,bounds:visual?JSON.parse(visual.dataset.bounds):[0,0,w,h]};
+    state.cart.push({...p,quantity:1});save();notifyCart(notification);
+  }
+  function toggle(p,key){const found=state[key].some(x=>x.id===p.id);state[key]=found?state[key].filter(x=>x.id!==p.id):[...state[key],p];save();if(key==='favorites')notify(found?'Удалено из избранного':'Добавлено в избранное в этом браузере');}
   function search(query=''){
     show('Поиск товаров','<label for="client-search">Товары с главной страницы</label><input type="search" id="client-search" autocomplete="off" autofocus placeholder="Например, Galaxy"><div class="client-search-results" aria-live="polite"></div>');
     const input=$('input',modal),result=$('.client-search-results',modal);
@@ -135,7 +118,7 @@
   document.addEventListener('click',e=>{
     const el=e.target.closest('button,a');if(!el||el.closest('.client-dialog'))return;
     let handled=true;
-    if(el.hasAttribute('data-add'))add(products[el.dataset.add]);
+    if(el.hasAttribute('data-add'))add(products[el.dataset.add],el.dataset.add);
     else if(el.hasAttribute('data-favorite'))toggle(products[el.dataset.favorite],'favorites');
     else if(el.hasAttribute('data-compare'))toggle(products[el.dataset.compare],'compare');
     else if(el.hasAttribute('data-favorites-open'))listView('favorites');
@@ -592,4 +575,31 @@
     }
   });
   window.samsungHome={state,hero,daily,show,pause(){paused=true;autoplay();}};
+})();
+
+/* Scroll hints for mobile tab rows; native swipe and keyboard tabs stay active. */
+(() => {
+ const start=()=>{
+  const mobile=matchMedia('(max-width:767px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  document.querySelectorAll('.bookmark__tabs-list,#new .m-tablist,#hits .m-tablist').forEach((list,index)=>{
+   if(list.parentElement.classList.contains('client-scroll-hints'))return;
+   const wrap=document.createElement('div');wrap.className='client-scroll-hints';
+   if(list.matches('.bookmark__tabs-list'))wrap.classList.add('client-product-tabs-scroll');
+   list.before(wrap);wrap.append(list);if(!list.id)list.id='client-scroll-tabs-'+index;
+   const prev=document.createElement('button');prev.className='client-scroll-hint client-scroll-hint-prev';
+   const next=document.createElement('button');next.className='client-scroll-hint client-scroll-hint-next';
+   for(const [button,direction,label] of [[prev,-1,'влево'],[next,1,'вправо']]){
+    button.type='button';button.hidden=true;button.setAttribute('aria-label','Прокрутить вкладки '+label);button.setAttribute('aria-controls',list.id);
+    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(direction<0?'m14 5-7 7 7 7':'m10 5 7 7-7 7')+'"/></svg>';
+    button.addEventListener('click',()=>list.scrollBy({left:direction*Math.max(120,list.clientWidth*.7),behavior:reduced.matches?'instant':'smooth'}));wrap.append(button);
+   }
+   let frame;
+   function update(){frame=0;const max=list.scrollWidth-list.clientWidth,active=mobile.matches&&max>2;prev.hidden=!active||list.scrollLeft<=2;next.hidden=!active||list.scrollLeft>=max-2;}
+   function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+   list.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});mobile.addEventListener('change',schedule);
+   new ResizeObserver(schedule).observe(list);new MutationObserver(schedule).observe(list,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-selected','hidden','class']});
+   document.fonts.ready.then(schedule);update();
+  });
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
