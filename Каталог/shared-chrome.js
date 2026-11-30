@@ -70,7 +70,7 @@ const initSharedChrome=()=>{
     menuToggles.forEach(el=>el.setAttribute('aria-expanded','true'));
     menuButton.setAttribute('aria-label','Закрыть меню');
     if(!reduce.matches){
-      mobileAnimation=menu.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
+      mobileAnimation=menu.animate([{transform:'translateX(-100%)'},{transform:'translateX(0)'}],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
       mobileBackdropAnimation=mobileBackdrop.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
     }
     mobileClose.focus({preventScroll:true});
