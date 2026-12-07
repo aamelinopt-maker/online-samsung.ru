@@ -2009,6 +2009,8 @@ html.samsung-external-dark body.client-product-responsive .good-page--client-lay
 html.samsung-external-dark body.client-product-responsive .good-page--client-layout.good-page--client-layout .good-page__buying .good-page__buy-one-click:hover { background:#303030 !important; }
 html.samsung-external-dark body :is(.m-product-card,.catalog__aside,.client-purchase-panel,.client-dialog,.offline-dialog,.catalog-cart-notice,.client-cart-notice) { background-color:#292c30 !important;border-color:#51555c !important; }
 html.samsung-external-dark body .m-product-card:hover { background-color:#30343a !important; }
+html.samsung-external-dark body .m-product-card,
+html.samsung-external-dark body .m-product-card:hover { border-color:transparent !important; }
 html.samsung-external-dark body :is(.button,.btn,.m-favorite,.catalog-promotions__toggle,.client-carousel-arrow,.product-gallery__popup-btn,.client-scroll-hint) :is(span,svg) { color:inherit !important; }
 html.samsung-external-dark body :is(.product-gallery__popup-btn,.client-scroll-hint,.client-carousel-arrow) svg { stroke:currentColor !important;fill:none !important; }
 html.samsung-external-dark body .client-hit-promo { filter:invert(1) !important;color-scheme:only light; }
