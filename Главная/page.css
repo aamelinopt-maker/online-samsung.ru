@@ -3261,4 +3261,5 @@ html.samsung-external-dark body :is(.product-gallery__popup-btn,.client-scroll-h
 html.samsung-external-dark body .client-hit-promo { filter:invert(1) !important;color-scheme:only light; }
 html.samsung-external-dark body .client-hit-promo > span:first-child { background:#202020 !important;color:#f5f5f5 !important;border-color:#646464 !important; }
 html.samsung-external-dark body .client-hit-promo:hover > span:first-child { background:#303030 !important; }
-html.samsung-auto-dark body :is(.product-gallery__popup-btn,.client-scroll-hint,.client-carousel-arrow) svg { filter:invert(1) !important; }
+html.samsung-auto-dark body :is(.product-gallery__popup-btn,.client-scroll-hint) svg { filter:invert(1) !important; }
+html.samsung-external-dark body .client-carousel-arrow:disabled > svg { opacity:.65; }
