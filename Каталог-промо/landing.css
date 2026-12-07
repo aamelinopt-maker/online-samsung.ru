@@ -1,0 +1,56 @@
+/* An isolated concept using the existing Samsung catalog design. */
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card {
+ box-sizing:border-box;display:flex;flex-direction:column;flex:1;min-width:0;
+ padding:32px 24px 24px;border:0;border-radius:16px;overflow:hidden;
+ background:#202329;color:#fff;text-align:left;text-decoration:none;
+ color-scheme:only light;isolation:isolate;
+ transition:background-color .2s ease;
+}
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card:hover { background:#292d34;color:#fff;text-decoration:none; }
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card:focus-visible { outline:2px solid #85878b !important;outline-offset:4px;box-shadow:0 0 0 6px #171717; }
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__title {
+ display:block;margin:0;font:700 28px/1.16 var(--client-font);letter-spacing:-.4px;color:inherit;
+}
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__description {
+ display:block;margin-top:16px;font:400 16px/1.4 var(--client-font);color:#e0e1e4;
+}
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__visual {
+ display:grid;place-items:center;flex:1;min-width:0;min-height:200px;margin-block:24px;pointer-events:none;
+}
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__visual img {
+ display:block;flex:none;width:180%;max-width:none;height:auto;max-height:360px;object-fit:contain;
+ mix-blend-mode:normal;filter:none;
+}
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__action {
+ box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;flex:none;
+ min-height:46px;padding:12px 20px;border:0;border-radius:999px;
+ background:#f7f7f7;color:#171717;font:700 14px/1.4 var(--client-font);
+ transition:background-color .2s ease;
+}
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card:hover .catalog-landing-card__action { background:#e2e4e6; }
+body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__action svg {
+ display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;
+}
+@media (min-width:1600px) {
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__title { font-size:32px; }
+}
+@media (max-width:600px) {
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card {
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-content:center;
+  column-gap:12px;row-gap:12px;min-height:252px;padding:24px;
+ }
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__title { grid-column:1;grid-row:1;font-size:24px;line-height:1.2; }
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__description { grid-column:1;grid-row:2;margin:0;font-size:14px;line-height:1.4; }
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__visual { grid-column:2;grid-row:1/4;min-height:0;margin:0;align-self:stretch; }
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__visual img { width:220%;max-height:240px; }
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__action { grid-column:1;grid-row:3;gap:8px;min-height:44px;margin-top:8px;padding:12px;font-size:14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card,
+ body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__action { transition:none; }
+}
+/* Match the light action surfaces of the catalog under external darkening. */
+html.samsung-external-dark body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card__action {
+ background:#202020 !important;color:#f5f5f5 !important;filter:invert(1);color-scheme:only light;
+}
+html.samsung-external-dark body.client-catalog-theme.client-catalog-theme #main-content .catalog-previews .catalog-landing-card:hover .catalog-landing-card__action { background:#303030 !important; }
