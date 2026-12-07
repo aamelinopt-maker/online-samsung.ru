@@ -1968,6 +1968,8 @@ html.samsung-external-dark body .m-daily-visual { mix-blend-mode:normal !importa
 html.samsung-external-dark body .brand img { filter:brightness(0) invert(1) !important;color-scheme:only light; }
 html.samsung-external-dark body :is([data-fit-image] > img,.product-gallery__image-product,.product-gallery__nav-item img,.client-gallery-view-image,.client-gallery-view-thumb img,.catalog-cart-notice__image img,.c-cart-notice-image) { filter:none !important;color-scheme:only light; }
 html.samsung-external-dark body :is(.color-choice__label,.facet_custom_color) { position:relative;overflow:hidden; }
+/* Preview resets must not detach the preserved color image from its swatch. */
+html.samsung-external-dark body .home-preview-colors .color-choice__label { position:relative !important;overflow:hidden !important; }
 html.samsung-external-dark body img[data-samsung-swatch] {
  position:absolute !important;inset:0 !important;display:block !important;box-sizing:border-box !important;
  width:100% !important;height:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:inherit;
