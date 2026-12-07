@@ -10,6 +10,7 @@ ready(() => {
   const productsById = new Map(products.map(p=>[p.id,p]));
   const grid = $('.catalog__grid');
   const pageSize = Number(grid.dataset.pageSize) || 21;
+  const campaigns = JSON.parse($('#catalog-campaigns')?.textContent || '[]').slice(0,2);
   const pager = $('.pager--load-more');
   const saved = (() => { try { return JSON.parse(localStorage.getItem('offline-samsung-catalog-v1')) || {}; } catch { return {}; } })();
   const state = { facets: new Map(), min: 21990, max: 254990, sort: 'default', limit: pageSize, query: '', cart: {}, favorites: new Set(saved.favorites || []), compare: new Set(saved.compare || []) };
@@ -69,8 +70,17 @@ ready(() => {
     if(state.sort==='price_up')list.sort((a,b)=>a.price-b.price);if(state.sort==='price_down')list.sort((a,b)=>b.price-a.price);return list;
   }
   function render() {
-    const list=matching();grid.innerHTML=list.length?list.slice(0,state.limit).map(p=>p.html).join(''):'<p class="offline-empty" role="status">По выбранным условиям товаров не найдено. Измените фильтры или нажмите «Сбросить».</p>';
-    if(pager)pager.hidden=list.length<=state.limit;
+    const list=matching();
+    // Campaigns are grid slots, never products or filter results. Keep their
+    // positions stable when loading more and when the grid changes columns.
+    const unfiltered=!state.facets.size && state.min===21990 && state.max===254990 && !state.query;
+    const active=unfiltered && state.sort==='default'
+      ? campaigns.filter((c,i)=>c.slot<state.limit && list.length>c.slot-i) : [];
+    const capacity=state.limit-active.length;
+    const cells=list.slice(0,capacity).map(p=>p.html);
+    active.forEach(c=>cells.splice(c.slot,0,c.html));
+    grid.innerHTML=list.length?cells.join(''):'<p class="offline-empty" role="status">По выбранным условиям товаров не найдено. Измените фильтры или нажмите «Сбросить».</p>';
+    if(pager)pager.hidden=list.length<=capacity;
     let status=$('.offline-filter-status');if(!status){status=document.createElement('p');status.className='offline-filter-status';status.setAttribute('role','status');}
     const toolbar=$('#block-sortbyviewkatalogdisplaypage');
     if(toolbar&&status.parentElement!==toolbar)toolbar.insertBefore(status,$('.catalog__sorting',toolbar));

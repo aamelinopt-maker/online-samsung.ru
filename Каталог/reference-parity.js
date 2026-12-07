@@ -20,7 +20,8 @@
     const api=window.offlineCatalog;
     function visible(el){
       el.classList.add('is-visible');
-      const id=el.querySelector('.catalog-preview')?.dataset.id;if(id)revealedIds.add(id);
+      const content=el.querySelector('.catalog-preview,.catalog-landing-card');
+      const id=content?.dataset.id || content?.getAttribute('href');if(id)revealedIds.add(id);
       observer?.unobserve(el);observed.delete(el);
     }
     if('IntersectionObserver'in window&&!reduced.matches){
@@ -33,8 +34,8 @@
       observer.observe(el);observed.add(el);
     }
     function cards(){
-      const els=[...document.querySelectorAll('.catalog-preview')];
-      const ids=els.map(el=>el.dataset.id);
+      const els=[...document.querySelectorAll('.catalog-preview,.catalog-landing-card')];
+      const ids=els.map(el=>el.dataset.id || el.getAttribute('href'));
       const appended=initialized&&ids.length>previousIds.length&&previousIds.every((id,i)=>id===ids[i]);
       cardAnimations.forEach(a=>a.cancel());cardAnimations.clear();
       observed.forEach(el=>{if(!el.isConnected){observer?.unobserve(el);observed.delete(el);}});
