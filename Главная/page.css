@@ -3242,3 +3242,22 @@ html.samsung-external-dark body :is(.desktop-nav a,.text-link,.m-tablist button)
 html.samsung-auto-dark body :is(.desktop-nav a,.text-link,.m-tablist button)::after, html.samsung-auto-dark body .faq-plus::before, html.samsung-auto-dark body .faq-plus::after { background:#d6d6d8 !important;color-scheme:only light; }
 html.samsung-external-dark body.client-home .hero-page-track { background:currentColor !important;opacity:.5; }
 html.samsung-external-dark body.client-home .hero-page-fill { background:currentColor !important; }
+html.samsung-external-dark body :is(.button,.btn,.m-favorite,.catalog-promotions__toggle,.tag-block__tag,.tag-block__action,.client-close,.client-mobile-close,.catalog-cart-notice__close,.c-cart-notice-close,.client-mobile-purchase-buy,.clone-product-buy__submit-btn,.client-carousel-arrow,.product-gallery__popup-btn,.client-scroll-hint,.good-page__buy-one-click,.client-all-promos,.good-page__memory-list label,.client-configuration-option > span) {
+ background:#202020 !important;color:#f5f5f5 !important;border-color:#646464 !important;
+ color-scheme:only light;filter:invert(1) !important;box-shadow:none !important;
+}
+html.samsung-external-dark body :is(.button,.btn,.m-favorite,.catalog-promotions__toggle,.tag-block__tag,.tag-block__action,.client-close,.client-mobile-close,.catalog-cart-notice__close,.c-cart-notice-close,.client-mobile-purchase-buy,.clone-product-buy__submit-btn,.client-carousel-arrow,.product-gallery__popup-btn,.client-scroll-hint,.good-page__buy-one-click,.client-all-promos,.good-page__memory-list label,.client-configuration-option > span):hover {
+ background:#303030 !important;
+}
+html.samsung-external-dark body :is(.tag-block__tag.is-active,.tag-block__active,.m-favorite[aria-pressed=true],.catalog-promotions__toggle[aria-expanded=true]) {
+ background:#505050 !important;border-color:#e4e4e7 !important;
+}
+html.samsung-external-dark body .m-favorite[aria-pressed=true] > .icon { fill:currentColor !important; }
+html.samsung-external-dark body :is(.m-product-card,.catalog__aside,.client-purchase-panel,.client-dialog,.offline-dialog,.catalog-cart-notice,.client-cart-notice) { background-color:#292c30 !important;border-color:#51555c !important; }
+html.samsung-external-dark body .m-product-card:hover { background-color:#30343a !important; }
+html.samsung-external-dark body :is(.button,.btn,.m-favorite,.catalog-promotions__toggle,.client-carousel-arrow,.product-gallery__popup-btn,.client-scroll-hint) :is(span,svg) { color:inherit !important; }
+html.samsung-external-dark body :is(.product-gallery__popup-btn,.client-scroll-hint,.client-carousel-arrow) svg { stroke:currentColor !important;fill:none !important; }
+html.samsung-external-dark body .client-hit-promo { filter:invert(1) !important;color-scheme:only light; }
+html.samsung-external-dark body .client-hit-promo > span:first-child { background:#202020 !important;color:#f5f5f5 !important;border-color:#646464 !important; }
+html.samsung-external-dark body .client-hit-promo:hover > span:first-child { background:#303030 !important; }
+html.samsung-auto-dark body :is(.product-gallery__popup-btn,.client-scroll-hint,.client-carousel-arrow) svg { filter:invert(1) !important; }
