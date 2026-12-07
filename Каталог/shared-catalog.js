@@ -9,7 +9,32 @@
     window.samsungOffline={getState:()=>({cart:Object.entries(api.state.cart).map(([id,quantity])=>({id,quantity})),favorites:[...api.state.favorites],compare:[...api.state.compare]}),changeList:(key,id)=>{const set=api.state[key];set.has(id)?set.delete(id):set.add(id);api.sync();}};
     window.samsungFulfillment={chooseCity:()=>{let city='Москва';try{city=localStorage.getItem('offline-samsung-city')||city;}catch{}api.open('<h2>Ваш город</h2><form class="shared-city-form" data-shared-form><label>Название города<input name="city" maxlength="80" required value="'+esc(city)+'"></label><button class="btn" type="submit">Сохранить</button><p>Город сохраняется в этом браузере. Расчёт доставки доступен на сайте магазина.</p></form>');$('.shared-city-form').onsubmit=e=>{e.preventDefault();const name=new FormData(e.target).get('city').trim();$$('[data-city]').forEach(el=>el.textContent=name);try{localStorage.setItem('offline-samsung-city',name);}catch{}api.close();};}};
     try{const city=localStorage.getItem('offline-samsung-city');if(city)$$('[data-city]').forEach(el=>el.textContent=city);}catch{}
-    document.addEventListener('click',e=>{const promo=e.target.closest('[data-catalog-promotions]');if(promo){e.preventDefault();e.stopImmediatePropagation();const p=products.find(p=>p.id===promo.dataset.catalogPromotions);api.open('<h2>Акции</h2><p>'+esc(p.title)+'</p>'+p.promotions.map(x=>'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.text)+' ↗</a></p>').join(''));return;}} ,true);
+    const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+    let activePromotions;
+    function closePromotions(restoreFocus=false){
+      if(!activePromotions)return;
+      const root=activePromotions,toggle=$('[data-catalog-promotions]',root),list=$('.catalog-promotions__more',root);
+      list.getAnimations().forEach(a=>a.cancel());list.hidden=true;
+      toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Показать все акции');
+      root.classList.remove('is-expanded');activePromotions=null;
+      if(restoreFocus)toggle.focus({preventScroll:true});
+    }
+    document.addEventListener('click',e=>{
+      const toggle=e.target.closest('[data-catalog-promotions]');
+      if(!toggle){if(activePromotions&&!activePromotions.contains(e.target))closePromotions();return;}
+      e.preventDefault();e.stopImmediatePropagation();
+      const root=toggle.closest('.client-hit-promotions');
+      if(root===activePromotions){closePromotions();return;}
+      closePromotions();
+      const list=$('.catalog-promotions__more',root);list.hidden=false;
+      root.classList.add('is-expanded');activePromotions=root;
+      toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Скрыть дополнительные акции');
+      if(!reduced.matches)list.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});
+    },true);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activePromotions){e.preventDefault();e.stopImmediatePropagation();closePromotions(true);}},true);
+    document.addEventListener('focusin',e=>{if(activePromotions&&!activePromotions.contains(e.target))closePromotions();});
+    window.addEventListener('offline-catalog-render',()=>closePromotions());
+    reduced.addEventListener('change',e=>{if(e.matches)activePromotions?.querySelector('.catalog-promotions__more').getAnimations().forEach(a=>a.finish());});
     // The legacy drawer shared its backdrop with the replaced navigation.
     // Give the catalog filters one owner and preserve the homepage menu behavior.
     const aside=$('.catalog__aside'),filterClose=$('.mobile-filter__close'),filterButton=$('.catalog__filter-icons');aside.id='catalog-filters';filterButton.setAttribute('role','button');filterButton.tabIndex=0;filterButton.setAttribute('aria-controls',aside.id);filterButton.setAttribute('aria-expanded','false');
