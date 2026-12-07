@@ -3228,3 +3228,17 @@ html.client-menu-open, html.client-menu-open body { overflow: hidden; }
  .client-scroll-hint:focus-visible { outline:2px solid #85878b!important;outline-offset:2px; }
  .client-scroll-hint svg { display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round; }
 }
+html.samsung-external-dark body img { mix-blend-mode:normal !important; }
+html.samsung-external-dark body .m-daily-visual { mix-blend-mode:normal !important; }
+html.samsung-external-dark body .brand img { filter:brightness(0) invert(1) !important;color-scheme:only light; }
+html.samsung-external-dark body :is([data-fit-image] > img,.product-gallery__image-product,.product-gallery__nav-item img,.client-gallery-view-image,.client-gallery-view-thumb img,.catalog-cart-notice__image img,.c-cart-notice-image) { filter:none !important;color-scheme:only light; }
+html.samsung-external-dark body img[data-samsung-swatch] {
+ position:absolute !important;inset:0 !important;display:block !important;box-sizing:border-box !important;
+ width:100% !important;height:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:inherit;
+ object-fit:cover !important;filter:none !important;mix-blend-mode:normal !important;color-scheme:only light;
+}
+html body img[data-samsung-swatch][hidden] { display:none !important; }
+html.samsung-external-dark body :is(.desktop-nav a,.text-link,.m-tablist button)::after, html.samsung-external-dark body .faq-plus::before, html.samsung-external-dark body .faq-plus::after { background:currentColor !important; }
+html.samsung-auto-dark body :is(.desktop-nav a,.text-link,.m-tablist button)::after, html.samsung-auto-dark body .faq-plus::before, html.samsung-auto-dark body .faq-plus::after { background:#d6d6d8 !important;color-scheme:only light; }
+html.samsung-external-dark body.client-home .hero-page-track { background:currentColor !important;opacity:.5; }
+html.samsung-external-dark body.client-home .hero-page-fill { background:currentColor !important; }

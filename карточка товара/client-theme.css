@@ -1957,3 +1957,34 @@ body.client-product-responsive .client-mobile-purchase .client-mobile-purchase-b
  body.client-product-responsive .client-mobile-purchase-price { font-size:clamp(20px,6vw,26px); }
  body.client-product-responsive .client-mobile-purchase .btn.client-mobile-purchase-buy { width:100%;min-height:48px;height:auto;border-radius:999px;padding:10px 12px!important; }
 }
+
+/* Compatibility with browser/extension darkening; no automatic site theme. */
+html.samsung-external-dark body img { mix-blend-mode:normal !important; }
+html.samsung-external-dark body .m-daily-visual { mix-blend-mode:normal !important; }
+html.samsung-external-dark body .brand img { filter:brightness(0) invert(1) !important;color-scheme:only light; }
+html.samsung-external-dark body :is([data-fit-image] > img,.product-gallery__image-product,.product-gallery__nav-item img,.client-gallery-view-image,.client-gallery-view-thumb img,.catalog-cart-notice__image img,.c-cart-notice-image) { filter:none !important;color-scheme:only light; }
+html.samsung-external-dark body :is(.color-choice__label,.facet_custom_color) { position:relative;overflow:hidden; }
+html.samsung-external-dark body img[data-samsung-swatch] {
+ position:absolute !important;inset:0 !important;display:block !important;box-sizing:border-box !important;
+ width:100% !important;height:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:inherit;
+ object-fit:cover !important;filter:none !important;mix-blend-mode:normal !important;color-scheme:only light;
+}
+html body img[data-samsung-swatch][hidden] { display:none !important; }
+html.samsung-external-dark body.client-product-responsive .good-page--client-layout.good-page--client-layout .client-payment[data-client-action=split] > img { filter:brightness(0) invert(1) !important;color-scheme:only light; }
+/* A masked glyph is a background to Chromium's darkener; protect its foreground. */
+html.samsung-auto-dark body.client-product-responsive .good-page--client-layout.good-page--client-layout :is(.client-warranty-info,.client-stock .client-icon,.client-payment[data-client-action=installment] > .client-payment-symbol),
+html.samsung-auto-dark body.client-product-responsive .client-mobile-warranty .client-icon { background-color:#e8e8e8 !important;color-scheme:only light; }
+/* Lines and signs are foregrounds even when drawn with a CSS background. */
+html.samsung-external-dark body :is(.desktop-nav a,.text-link,.m-tablist button)::after,
+html.samsung-external-dark body .faq-plus::before,
+html.samsung-external-dark body .faq-plus::after,
+html.samsung-external-dark body.client-product-responsive .good-page--client-layout.good-page--client-layout .bookmark__tabs-link::after,
+html.samsung-external-dark body.client-catalog-theme .filters__range .ui-slider .ui-slider-range { background:currentColor !important; }
+html.samsung-auto-dark body :is(.desktop-nav a,.text-link,.m-tablist button)::after,
+html.samsung-auto-dark body .faq-plus::before,
+html.samsung-auto-dark body .faq-plus::after,
+html.samsung-auto-dark body.client-product-responsive .good-page--client-layout.good-page--client-layout .bookmark__tabs-link::after,
+html.samsung-auto-dark body.client-catalog-theme .filters__range .ui-slider .ui-slider-range { background:#d6d6d8 !important;color-scheme:only light; }
+html.samsung-external-dark body.client-home .hero-page-track { background:currentColor !important;opacity:.5; }
+html.samsung-external-dark body.client-home .hero-page-fill { background:currentColor !important; }
+html.samsung-auto-dark body.client-catalog-theme .filters .facet-item :is(a.is-active,.facets-checkbox:checked + label) .facet_custom_checkbox { color-scheme:only light; }

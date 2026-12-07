@@ -603,3 +603,63 @@
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+
+/* External dark-mode compatibility. The site's own theme remains light. */
+(() => {
+  const root=document.documentElement,preference=matchMedia('(prefers-color-scheme:dark)');
+  let frame,watching=false;
+  const swatches=new Set();
+  function luminance(color){const rgb=color.match(/[\d.]+/g);return rgb&&rgb.length>=3?(Number(rgb[0])*.2126+Number(rgb[1])*.7152+Number(rgb[2])*.0722)/255:null;}
+  function autoDark(){
+    const probe=document.createElement('span');
+    probe.style.cssText='display:none;background-color:Canvas;color-scheme:light';root.append(probe);
+    const active=getComputedStyle(probe).backgroundColor!=='rgb(255, 255, 255)';probe.remove();return active;
+  }
+  function preserveSwatches(){
+    document.querySelectorAll('.color-choice__label,.facet_custom_color').forEach(el=>{
+      let image=el.querySelector('[data-samsung-swatch]');
+      if(!image){
+        // Read author values: extensions may recolor the computed background.
+        const url=el.style.backgroundImage.match(/^url\(["']?(.*?)["']?\)$/)?.[1];
+        const color=el.style.backgroundColor;
+        if(!url&&!color)return;
+        image=document.createElement('img');image.dataset.samsungSwatch='';image.alt='';image.setAttribute('aria-hidden','true');
+        image.src=url?new URL(url,document.baseURI).href:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><path fill="'+color+'" d="M0 0h1v1H0z"/></svg>');
+        el.append(image);
+      }
+      image.hidden=false;swatches.add(image);
+    });
+  }
+  const contentObserver=new MutationObserver(()=>{if(root.classList.contains('samsung-external-dark'))schedule();});
+  function update(){
+    frame=null;
+    // Disconnect while inserting the temporary probe and color samples.
+    contentObserver.disconnect();
+    const reader=root.dataset.darkreaderScheme==='dark';
+    const native=!reader&&autoDark();
+    const body=document.body,style=body&&getComputedStyle(body),base=getComputedStyle(root);
+    const bg=style?.backgroundColor==='rgba(0, 0, 0, 0)'?base.backgroundColor:style?.backgroundColor;
+    const measured=bg&&luminance(bg)<.3&&luminance(style.color)>.6;
+    const external=reader||native||Boolean(measured);
+    root.classList.toggle('samsung-auto-dark',native);root.classList.toggle('samsung-external-dark',external);
+    if(external)preserveSwatches();else swatches.forEach(image=>image.hidden=true);
+    for(const image of swatches)if(!image.isConnected)swatches.delete(image);
+    if(body&&external)contentObserver.observe(body,{childList:true,subtree:true});
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+  function start(){
+    if(watching)return;watching=true;update();
+    const observer=new MutationObserver(schedule);
+    observer.observe(root,{attributes:true,attributeFilter:['class','style','data-darkreader-mode','data-darkreader-scheme']});
+    observer.observe(document.head,{childList:true,subtree:true,characterData:true});
+    observer.observe(document.body,{attributes:true,attributeFilter:['class','style']});
+    preference.addEventListener('change',schedule);window.addEventListener('focus',schedule);
+    // The product's legacy body transitions colors for 500ms. Re-check the
+    // settled colors when an extension is switched off mid-session.
+    document.addEventListener('transitionend',event=>{if(event.target===document.body||event.target===root)schedule();},true);
+    document.addEventListener('transitioncancel',event=>{if(event.target===document.body||event.target===root)schedule();},true);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule();});
+    window.addEventListener('samsung-offline-change',schedule);window.addEventListener('offline-catalog-render',schedule);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
