@@ -1,0 +1,47 @@
+/* Original live station slide overlays, scoped to the feature carousel. */
+.blog-feature .banner-news__item-wrap{position:absolute;z-index:9999;top:0;width:800px;bottom:0;left:0;right:0;margin:auto;height:350px;}
+.blog-feature .banner-news__item-title{margin-bottom:50px;}
+.blog-feature .banner-news__item-title__text{text-align:center;width:inherit;font-family:SamsungSharp,sans-serif;font-size:44px;color:#fff;}
+.blog-feature .banner-news__item-category{margin-bottom:30px;}
+.blog-feature .banner-news__item-category__text{text-align:center;width:inherit;font-family:SamsungSharp,sans-serif;font-size:18px;color:#fff;text-transform:uppercase;}
+.blog-feature .banner-news__item-category__text a{color:#fff;text-decoration:none;}
+.blog-feature .banner-news__item-category__text a:hover{text-decoration:underline;}
+.blog-feature .banner-news__item-button{width:200px;margin:0 auto;}
+.blog-feature .banner-news__item-button a{display:block;width:inherit;background-color:#fff;border:2px solid #fff;text-align:center;border-radius:20px;height:40px;text-decoration:none;color:#000;font-size:15px;font-family:SamsungSharp,sans-serif;line-height:36px;transition:background-color .2s,color .2s;}
+.blog-feature .banner-news__item-button a:hover{background-color:#000;color:#fff;}
+@media only screen and (max-width :1279px) and (min-width :960px){.blog-feature .banner-news__item-wrap{width:600px;height:300px;}
+.blog-feature .banner-news__item-category__text{font-size:16px;}
+.blog-feature .banner-news__item-title__text{font-size:36px;}}
+@media only screen and (max-width :959px) and (min-width :768px){.blog-feature .banner-news__item-wrap{width:550px;height:250px;}
+.blog-feature .banner-news__item-category__text{font-size:14px;}
+.blog-feature .banner-news__item-title__text{font-size:28px;line-height:30px;}
+.blog-feature .banner-news__item-button{width:150px;}
+.blog-feature .banner-news__item-button a{font-size:13px;}}
+@media only screen and (max-width :767px) and (min-width :640px){.blog-feature .banner-news__item-wrap{width:500px;height:200px;}
+.blog-feature .banner-news__item-category{margin-bottom:20px;}
+.blog-feature .banner-news__item-category__text{font-size:12px;}
+.blog-feature .banner-news__item-title__text{font-size:24px;line-height:28px;}
+.blog-feature .banner-news__item-title{margin-bottom:25px;}
+.blog-feature .banner-news__item-button{width:150px;}
+.blog-feature .banner-news__item-button a{font-size:13px;}}
+@media only screen and (max-width :639px) and (min-width :480px){.blog-feature .banner-news__item-wrap{width:90%;height:100%;}
+.blog-feature .banner-news__item-category{margin-bottom:10px;margin-top:10px;}
+.blog-feature .banner-news__item-category__text{font-size:12px;}
+.blog-feature .banner-news__item-title__text{font-size:20px;line-height:22px;}
+.blog-feature .banner-news__item-title{margin-bottom:15px;}
+.blog-feature .banner-news__item-button{width:150px;}
+.blog-feature .banner-news__item-button a{font-size:13px;}}
+@media only screen and (max-width :479px) and (min-width :360px){.blog-feature .banner-news__item-wrap{width:90%;height:100%;}
+.blog-feature .banner-news__item-category{margin-bottom:5px;margin-top:10px;}
+.blog-feature .banner-news__item-category__text{font-size:10px;}
+.blog-feature .banner-news__item-title__text{font-size:16px;line-height:18px;letter-spacing:-0.2px;}
+.blog-feature .banner-news__item-title{margin-bottom:5px;}
+.blog-feature .banner-news__item-button{width:140px;}
+.blog-feature .banner-news__item-button a{font-size:12px;height:30px;line-height:25px;}}
+@media only screen and (max-width :359px) and (min-width :1px){.blog-feature .banner-news__item-wrap{width:90%;height:100%;}
+.blog-feature .banner-news__item-category{margin-bottom:5px;margin-top:10px;}
+.blog-feature .banner-news__item-category__text{font-size:9px;}
+.blog-feature .banner-news__item-title__text{font-size:14px;line-height:16px;letter-spacing:-0.2px;}
+.blog-feature .banner-news__item-title{margin-bottom:5px;}
+.blog-feature .banner-news__item-button{width:140px;}
+.blog-feature .banner-news__item-button a{font-size:12px;height:30px;line-height:25px;}}
