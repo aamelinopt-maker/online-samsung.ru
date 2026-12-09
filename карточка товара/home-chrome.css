@@ -738,3 +738,6 @@ html.client-menu-open .client-mobile-purchase, html.client-menu-open #block-cook
  .home-chrome[data-home-chrome] .client-utility :is(.client-city, .client-utility-phone, .client-account > button) { min-height: 28px; }
  .home-chrome[data-home-chrome] .nav-bar { height: 54px; }
 }
+
+/* Keep the trade-in link clear of header actions on compact desktops. */
+@media (min-width:1240px) and (max-width:1439px) { .home-chrome.client-home .desktop-nav > a { font-size:14px; } }
