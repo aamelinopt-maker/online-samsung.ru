@@ -427,7 +427,7 @@
     },{rootMargin:'300px'});
     dailyLoadObserver.observe(dailyStage);
   }else warmDaily(daily.index);
-  const dailyFields=['.m-daily-category','h3','.m-daily-variant','.m-daily-price','.m-daily-actions'];
+  const dailyFields=['h3','.m-daily-price','.m-daily-actions'];
   function alignDailyFields(){
     const rows=dailyFields.map(selector=>$$('[data-daily-slide] '+selector,dailyStage));
     rows.flat().forEach(element=>element.style.removeProperty('min-height'));

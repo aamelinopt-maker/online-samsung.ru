@@ -1801,15 +1801,6 @@ button, a, input {
 .m-daily-slide.is-active .m-daily-copy, .m-daily-slide.is-active .m-daily-media {
   transform: translateX(0);
 }
-.m-daily-category {
-  font-size: 11px;
-  color: #7e8186;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 700;
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
 .m-daily-copy h3 {
   font-size: clamp(29px, 3vw, 43px);
   letter-spacing: -0.055em;
@@ -1817,12 +1808,6 @@ button, a, input {
   max-width: 490px;
   margin-bottom: 17px;
   text-wrap: initial;
-}
-.m-daily-variant {
-  font-size: 16px;
-  color: #73767c;
-  line-height: 1.5;
-  margin-bottom: 27px;
 }
 .m-daily-price {
   display: flex;
@@ -1950,9 +1935,6 @@ button, a, input {
   .m-daily-copy h3 {
     font-size: 37px;
   }
-  .m-daily-variant {
-    font-size: 15px;
-  }
   .m-daily-media {
     min-height: 425px;
   }
@@ -2029,10 +2011,6 @@ button, a, input {
   }
   .m-daily-copy h3 {
     font-size: 32px;
-  }
-  .m-daily-variant {
-    font-size: 14px;
-    margin-bottom: 23px;
   }
   .m-daily-price {
     margin-bottom: 22px;
@@ -2116,14 +2094,6 @@ button, a, input {
     font-size: 35px;
     max-width: 100%;
     line-height: 1.15;
-  }
-  .m-daily-category {
-    margin-bottom: 13px;
-  }
-  .m-daily-variant {
-    font-size: 15px;
-    min-height: 23px;
-    margin-bottom: 23px;
   }
   .m-daily-price strong {
     font-size: 33px;
@@ -2268,20 +2238,10 @@ button, a, input {
   .m-daily-copy {
     padding: 16px 24px 22px;
   }
-  .m-daily-category {
-    font-size: 9px;
-    letter-spacing: 0.13em;
-    margin-bottom: 12px;
-  }
   .m-daily-copy h3 {
     font-size: 31px;
     line-height: 1.12;
     margin-bottom: 14px;
-  }
-  .m-daily-variant {
-    font-size: 13px;
-    margin-bottom: 21px;
-    line-height: 1.5;
   }
   .m-daily-price {
     gap: 13px;
@@ -2796,7 +2756,6 @@ h1, h2 {
 .client-home .m-daily-slide { transition: opacity .35s var(--ease), visibility 0s .35s; }
 .client-home .m-daily-slide.is-active { transition-delay: 0s; }
 .client-home .m-daily-copy h3 { overflow-wrap: normal; min-height: 2.28em; }
-.client-home .m-daily-variant { min-height: 48px; }
 .client-home .client-news-rail { --news-visible: 3; position: relative; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--news-visible) - 1) * 24px) / var(--news-visible)); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
 .client-news-rail::-webkit-scrollbar { display: none; }
 .client-news-card { scroll-snap-align: start; scroll-snap-stop: always; }
