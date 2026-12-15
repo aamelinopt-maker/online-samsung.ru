@@ -42,7 +42,6 @@
       previous.disabled=!feature&&track.scrollLeft<2;next.disabled=!feature&&track.scrollLeft>=max-2;
       progress.style.transform=`scaleX(${max<2?0:Math.min(1,(track.scrollLeft+track.clientWidth)/track.scrollWidth)})`;
       if(feature){
-        $('[data-feature-counter]',rail).textContent=`${current+1} / ${slides.length}`;
         if(previousSlide!==current)restart();
       }
       const first=Math.min(slides.length,current+1),count=feature?1:Math.max(1,Math.floor(track.clientWidth/(slides[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap))+.1));
