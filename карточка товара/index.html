@@ -140,8 +140,8 @@
 <link href="home-chrome.css?v=b290028a1d8a" rel="stylesheet"/>
 <link href="cart.css?v=80c9d790a989" rel="stylesheet"/>
 <link href="accessory-previews.css?v=527d34a6bfbb" rel="stylesheet"/>
-<link rel="stylesheet" href="shared-chrome-parity.css?v=69e38a25dc64"></head>
-<body class="client-product-responsive">
+<link rel="stylesheet" href="shared-chrome-parity.css?v=69e38a25dc64"><link rel="stylesheet" href="site-design-system.css?v=5aec3f368ba4"></head>
+<body class="client-product-responsive" data-site-page="product">
 <a class="visually-hidden focusable" href="#main-content">
       Перейти к основному содержанию
     </a>
@@ -986,21 +986,21 @@
 <div class="additions bookmark">
 <ul class="bookmark__tabs-list additions__tabs">
 <li class="bookmark__tabs-item" data-tab="accessories">
-<span class="bookmark__tabs-link bookmark__tabs-link_active">Аксессуары</span>
+<button class="bookmark__tabs-link bookmark__tabs-link_active" type="button">Аксессуары</button>
 </li>
 <li class="bookmark__tabs-item" data-tab="features" id="tab-features">
-<span class="additions__tabs-link additions__tabs-link_features bookmark__tabs-link" title="Описание">Описание</span>
+<button class="additions__tabs-link additions__tabs-link_features bookmark__tabs-link" title="Описание" type="button">Описание</button>
 </li>
 <li class="bookmark__tabs-item" data-tab="characteristics">
-<span class="bookmark__tabs-link" title="Характеристики">Характеристики</span>
+<button class="bookmark__tabs-link" title="Характеристики" type="button">Характеристики</button>
 </li>
 <li class="bookmark__tabs-item" data-tab="availability_stores" id="availability-stores__data">
 <a class="bookmark__tabs-link" data-offline-action="/availability_stores/50169" href="https://online-samsung.ru/availability_stores/50169" id="availability-stores__tab" title="Наличие в магазинах">Наличие в магазинах</a>
 </li>
 <li class="bookmark__tabs-item reviews-ratings" data-tab="reviews_ratings">
-<span class="bookmark__tabs-link" id="reviews-ratings" title="Отзывы и оценки">Отзывы и оценки</span>
+<button class="bookmark__tabs-link" id="reviews-ratings" title="Отзывы и оценки" type="button">Отзывы и оценки</button>
 </li>
-<li class="bookmark__tabs-item" data-tab="product_faq"><span class="bookmark__tabs-link">Вопросы (FAQ)</span></li></ul>
+<li class="bookmark__tabs-item" data-tab="product_faq"><button class="bookmark__tabs-link" type="button">Вопросы (FAQ)</button></li></ul>
 <div class="bookmark__content additions__content">
 <div class="bookmark__content-tab additions__content-tab rich-content" id="features">
 <style media="screen, print" type="text/css">
@@ -1346,14 +1346,14 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color--10">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--7" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
+<input aria-label="Чёрный" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--7" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-174--7">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/black_1-2f35bc00c1ab.png");' title="Чёрный"></span>
 <span class="product-teaser__colors-title">Чёрный</span>
 </label>
 </div>
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input class="form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152--5" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
+<input aria-label="белый" class="form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152--5" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-152--5">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/white_4-d7278f6aebc3.png");' title="белый"></span>
 <span class="product-teaser__colors-title">белый</span>
@@ -1378,7 +1378,7 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color--8">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--6" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
+<input aria-label="Чёрный" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--6" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-174--6">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/black_1-2f35bc00c1ab.png");' title="Чёрный"></span>
 <span class="product-teaser__colors-title">Чёрный</span>
@@ -1399,7 +1399,7 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color--7">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152--4" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
+<input aria-label="белый" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152--4" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-152--4">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/white_4-d7278f6aebc3.png");' title="белый"></span>
 <span class="product-teaser__colors-title">белый</span>
@@ -1420,14 +1420,14 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color--6">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152--3" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
+<input aria-label="белый" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152--3" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-152--3">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/white_4-d7278f6aebc3.png");' title="белый"></span>
 <span class="product-teaser__colors-title">белый</span>
 </label>
 </div>
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input class="form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--5" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
+<input aria-label="Чёрный" class="form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--5" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-174--5">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/black_1-2f35bc00c1ab.png");' title="Чёрный"></span>
 <span class="product-teaser__colors-title">Чёрный</span>
@@ -1448,14 +1448,14 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color--5">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input class="form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152--2" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
+<input aria-label="белый" class="form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152--2" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-152--2">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/white_4-d7278f6aebc3.png");' title="белый"></span>
 <span class="product-teaser__colors-title">белый</span>
 </label>
 </div>
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--4" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
+<input aria-label="Чёрный" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--4" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-174--4">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/black_1-2f35bc00c1ab.png");' title="Чёрный"></span>
 <span class="product-teaser__colors-title">Чёрный</span>
@@ -1476,14 +1476,14 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color--4">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input class="form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
+<input aria-label="белый" class="form-radio" id="edit-purchased-entity-0-attributes-attribute-color-152" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="152"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-152">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/white_4-d7278f6aebc3.png");' title="белый"></span>
 <span class="product-teaser__colors-title">белый</span>
 </label>
 </div>
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--3" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
+<input aria-label="Чёрный" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--3" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-174--3">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/black_1-2f35bc00c1ab.png");' title="Чёрный"></span>
 <span class="product-teaser__colors-title">Чёрный</span>
@@ -1504,7 +1504,7 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color--3">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--2" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
+<input aria-label="Чёрный" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174--2" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-174--2">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/black_1-2f35bc00c1ab.png");' title="Чёрный"></span>
 <span class="product-teaser__colors-title">Чёрный</span>
@@ -1525,7 +1525,7 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color--2">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
+<input aria-label="Чёрный" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-174" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="174"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-174">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/black_1-2f35bc00c1ab.png");' title="Чёрный"></span>
 <span class="product-teaser__colors-title">Чёрный</span>
@@ -1546,7 +1546,7 @@ Wi-Fi точка доступа<br/>
 <div class="fieldset-wrapper">
 <div class="form-item__radios" id="edit-purchased-entity-0-attributes-attribute-color">
 <div class="js-form-item form-item js-form-type-radio form-item-purchased-entity-0-attributes-attribute-color js-form-item-purchased-entity-0-attributes-attribute-color">
-<input checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-208" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="208"/>
+<input aria-label="Графитовый" checked="checked" class="product--rendered-attribute__selected form-radio" id="edit-purchased-entity-0-attributes-attribute-color-208" name="purchased_entity[0][attributes][attribute_color]" type="radio" value="208"/>
 <label class="option" for="edit-purchased-entity-0-attributes-attribute-color-208">
 <span class="product-teaser__colors-radio color-choice__label" style='background: url("assets/graphite_1-785db41bbdba.png");' title="Графитовый"></span>
 <span class="product-teaser__colors-title">Графитовый</span>
@@ -1897,7 +1897,7 @@ Wi-Fi точка доступа<br/>
 </p>
 </div>
 <div class="cookies-message__buttons" id="block-cookie-form-button">
-<button class="cookies-message__button btn btn--dark" type="button">ПРИНЯТЬ</button>
+<button class="cookies-message__button btn btn--dark" type="button">Принять</button>
 </div>
 </div>
 </div>
@@ -1927,7 +1927,7 @@ Wi-Fi точка доступа<br/>
 </li>
 </ul>
 <form action="https://online-samsung.ru/search" class="footer__search">
-<input class="footer__search-input" placeholder="Поиск по сайту" type="text"/>
+<input aria-label="Поиск по сайту" class="footer__search-input" placeholder="Поиск по сайту" type="text"/>
 <button aria-label="Поиск по сайту" class="client-footer-search-button" type="submit"><svg aria-hidden="true" class="icon"><use href="#hc-i-search"></use></svg></button>
 </form>
 </div></div></footer></div>

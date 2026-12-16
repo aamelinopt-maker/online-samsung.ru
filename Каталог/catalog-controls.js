@@ -1,6 +1,22 @@
 /* Local quick tags and expandable filters; no Drupal lifecycle or AJAX. */
 (() => {
   const start=()=>{
+    // Shared site labels for the generated sorting and price controls.
+    function labelSort(){
+      document.querySelector('.select2-selection__rendered')?.setAttribute('aria-label','Порядок сортировки');
+      const min=document.querySelector('#offline-price-min'),max=document.querySelector('#offline-price-max');
+      if(!min||!max)return;
+      [min,max].forEach((input,i)=>input.setAttribute('aria-label',i?'Максимальная цена, рубли':'Минимальная цена, рубли'));
+      document.querySelectorAll('.facet-slider .ui-slider-handle').forEach((handle,i)=>{
+        const value=Number((i?max:min).value.replace(/\D/g,''));
+        handle.setAttribute('role','slider');handle.setAttribute('aria-label',i?'Максимальная цена':'Минимальная цена');
+        handle.setAttribute('aria-valuemin',i?Number(min.value.replace(/\D/g,'')):Number(min.defaultValue));
+        handle.setAttribute('aria-valuemax',i?Number(max.defaultValue):Number(max.value.replace(/\D/g,'')));
+        handle.setAttribute('aria-valuenow',value);handle.setAttribute('aria-valuetext',new Intl.NumberFormat('ru-RU').format(value)+' рублей');
+      });
+    }
+    labelSort();requestAnimationFrame(labelSort);window.addEventListener('offline-catalog-render',labelSort);
+    // End shared site labels.
     const block=document.querySelector('#block-tagblock'),strip=block.querySelector('.tag-block');
     function tags(){
       if(innerWidth<1280){block.classList.remove('tag-block__close');block.querySelectorAll('.tag-block__action').forEach(e=>e.remove());return;}

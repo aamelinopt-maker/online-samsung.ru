@@ -1,0 +1,202 @@
+/* Shared Samsung interface rules. Canonical source: .ui-review-2026-12-16/site-system/ */
+:root{
+ --site-content-max:1440px;
+ --site-page-gutter:clamp(20px,4.45vw,80px);
+ --site-ink:#171717;
+ --site-muted:#606268;
+ --site-surface:#f5f5f7;
+ --site-line:#e4e4e7;
+ --site-title-size:40px;
+ --site-title-leading:48px;
+ --site-section-size:32px;
+ --site-section-leading:40px;
+ --site-bottom-nav-space:0px;
+ color-scheme:light;
+}
+/* The same utility, footer and focus treatment on all seven pages. */
+html body[data-site-page] .site-header .client-utility nav a{
+ display:inline-flex;align-items:center;min-height:24px;
+}
+html body[data-site-page] .site-footer a[href^="mailto:"]{
+ display:inline-flex;align-items:center;min-height:24px;
+}
+html body[data-site-page] .site-header .promo-card .promo-chip{
+ font-size:12px;line-height:20px;letter-spacing:0;text-transform:none;
+}
+html body[data-site-page] :is(a,button,input,select,textarea,summary,[role=button],[role=tab],[role=combobox],[tabindex]):focus-visible{
+ outline:2px solid #686a70!important;outline-offset:3px;
+}
+html body[data-site-page] :is(input[type=radio],input[type=checkbox]):focus-visible+label,
+html body[data-site-page] .client-configuration-option:has(input:focus-visible){
+ outline:2px solid #686a70;outline-offset:4px;
+}
+/* Display headings retain the larger homepage scale; internal page titles share one scale. */
+html body[data-site-page] :is(.blog-heading,.article-heading,.shops-heading,.about-hero,.page-head__title) h1{
+ font-size:var(--site-title-size);line-height:var(--site-title-leading);letter-spacing:-.035em;
+}
+html body.client-product-responsive[data-site-page] .good-page--client-layout.good-page--client-layout .good-page__description-title{
+ font-size:36px!important;line-height:42px!important;letter-spacing:-.035em!important;
+}
+html body[data-site-page] :is(.blog-section-heading,.article-products-heading) h2,
+html body[data-site-page] .about-main h2{
+ font-size:var(--site-section-size);line-height:var(--site-section-leading);
+}
+html body[data-site-page] main [role=tab]{min-width:44px}
+html body[data-site-page] :is(.client-text-link,.client-promotion-link,.banner-news__item-category){
+ display:inline-flex;align-items:center;min-height:24px;
+}
+html body[data-site-page] button:is([aria-label="Предыдущие фото"],[aria-label="Следующие фото"]){
+ min-width:24px;min-height:24px;
+}
+/* Breadcrumbs keep a readable line and a usable click target. */
+html body[data-site-page] :is(.blog-breadcrumbs,.article-breadcrumbs,.shops-breadcrumbs,.about-breadcrumbs,.breadcrumbs){
+ min-height:24px;
+}
+html body[data-site-page] :is(.blog-breadcrumbs,.article-breadcrumbs,.shops-breadcrumbs,.about-breadcrumbs,.breadcrumbs) a{
+ display:inline-flex;align-items:center;min-height:24px;
+}
+html body[data-site-page] .breadcrumbs__separator{color:var(--site-muted)!important}
+html body.client-catalog-theme[data-site-page] .catalog-breadcrumbs-shell{
+ padding-top:24px;margin-bottom:32px;
+}
+html body.client-catalog-theme[data-site-page] .catalog-breadcrumbs-shell :is(.breadcrumbs,.breadcrumbs__item,.breadcrumbs__link,.breadcrumbs__here){
+ min-height:24px;line-height:24px;
+}
+html body.client-catalog-theme[data-site-page] .page-head__title{padding-top:0}
+html body.client-product-responsive[data-site-page] .good-page--client-layout .breadcrumbs{margin-bottom:24px}
+/* Component text uses the same secondary ink, including crossed-out prices. */
+html body[data-site-page] .m-price del{
+ color:var(--site-muted)!important;font-size:12px!important;line-height:20px!important;
+}
+html body[data-site-page] :is(.faq-number,.m-article-meta time){color:var(--site-muted)!important}
+html body[data-site-page] .m-article-meta time{font-size:12px;line-height:20px}
+html body.client-product-responsive[data-site-page] :is(.client-payment-caption,.client-fulfillment-region,.good-page__services-item-subtitle,.client-faq-icon){
+ color:var(--site-muted)!important;
+}
+html body[data-site-page] :is(.text-link,.client-all-specs,.client-city-trigger,.client-feedback-link,.client-city-change){
+ display:inline-flex;align-items:center;min-height:24px;
+}
+html body[data-site-page] :is(.hits-tabs,.client-hit-tabs) [role=tab]{min-width:44px}
+/* Article copy follows the same left-aligned reading flow as the rest of the site. */
+html body[data-site-page] .article-body,
+html body[data-site-page] .article-body p{text-align:start}
+/* Filter links are complete rows, rather than a thin line of text. */
+html body.client-catalog-theme[data-site-page] .catalog__aside .facet-item>a{
+ display:flex;align-items:center;gap:8px;min-height:28px;line-height:20px;
+}
+html body.client-catalog-theme[data-site-page] .catalog__aside .facet-item__value{min-width:0}
+html body.client-catalog-theme[data-site-page] .product-filter__more{
+ display:inline-flex;align-items:center;min-height:28px;line-height:20px;
+}
+html body.client-catalog-theme[data-site-page] .ui-slider-handle::after{
+ content:"";position:absolute;inset:-12px;
+}
+/* One cookie banner design; existing acceptance handlers and state keys remain in use. */
+html body[data-site-page] #block-cookie-form{
+ position:fixed;inset:auto 0 var(--site-bottom-nav-space);z-index:100;
+ width:100%;max-width:none;min-width:0;margin:0;padding:20px 0;
+ border:0;border-top:1px solid var(--site-line);border-radius:0;
+ background:#fff;color:var(--site-ink);box-shadow:0 -4px 20px #00000008;
+ font-family:inherit;
+}
+html body[data-site-page] #block-cookie-form.cookies-message-wrap:not(.active){display:none!important}
+html body[data-site-page] #block-cookie-form :is(.cookies-message,.shell){
+ display:flex;align-items:center;justify-content:space-between;gap:32px;
+ box-sizing:border-box;width:min(calc(100% - var(--site-page-gutter)*2),var(--site-content-max));
+ max-width:var(--site-content-max);margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;
+}
+html body[data-site-page] #block-cookie-form :is(h2,.cookies-message__text-title){
+ margin:0 0 4px;font-family:inherit;font-size:16px;line-height:24px;font-weight:700;letter-spacing:0;text-transform:none;
+}
+html body[data-site-page] #block-cookie-form :is(.cookies-message__text-desc,p:not(.cookies-message__text-title)){
+ max-width:940px;margin:0;font-family:inherit;font-size:13px;line-height:20px;color:var(--site-muted);
+}
+html body[data-site-page] #block-cookie-form a{
+ display:inline-flex;align-items:center;min-height:24px;color:inherit;text-decoration:underline;
+}
+html body[data-site-page] #block-cookie-form .cookies-message__buttons{flex:none;margin:0;padding:0}
+html body[data-site-page] #block-cookie-form :is(.button,.cookies-message__button){
+ display:inline-flex;flex:none;align-items:center;justify-content:center;min-height:44px;
+ width:auto;max-width:none;margin:0;padding:12px 24px;border:0;border-radius:999px;
+ background:var(--site-ink);color:#fff;font-family:inherit;font-size:14px;line-height:20px;font-weight:700;
+ letter-spacing:0;text-transform:none;cursor:pointer;
+}
+@media(max-width:1023px){
+ :root{--site-title-size:32px;--site-title-leading:40px;--site-section-size:28px;--site-section-leading:36px}
+}
+@media(max-width:800px){
+ html body[data-site-page] main .text-link,
+ html body[data-site-page] .client-all-specs,
+ html body[data-site-page] .client-city-change{min-height:44px}
+}
+@media(max-width:700px){
+ :root{--site-bottom-nav-space:calc(51px + env(safe-area-inset-bottom))}
+ html body[data-site-page] .site-footer .footer__search-input,
+ html body[data-site-page] #store-search,
+ html body.client-catalog-theme[data-site-page] .catalog__aside input:not([type=checkbox]):not([type=radio]):not([type=range]){
+  font-size:16px;line-height:24px;
+ }
+ html body[data-site-page] .site-footer a[href^="mailto:"]{min-height:44px}
+ html body.client-catalog-theme[data-site-page] .catalog__aside .facet-item>a,
+ html body.client-catalog-theme[data-site-page] .product-filter__more{min-height:44px}
+ html body.client-catalog-theme[data-site-page] .catalog-breadcrumbs-shell{padding-top:16px;margin-bottom:24px}
+}
+@media(max-width:600px){
+ :root{--site-title-size:28px;--site-title-leading:36px;--site-section-size:24px;--site-section-leading:32px}
+ html body.client-product-responsive[data-site-page] .good-page--client-layout.good-page--client-layout .good-page__description-title{
+  font-size:28px!important;line-height:36px!important;
+ }
+ html body[data-site-page] #block-cookie-form :is(.cookies-message,.shell){display:block}
+ html body[data-site-page] #block-cookie-form .cookies-message__buttons,
+ html body[data-site-page] #block-cookie-form>.shell>.button{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ html body[data-site-page] *,html body[data-site-page] *::before,html body[data-site-page] *::after{
+  scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important;
+ }
+}
+
+/* Purchase controls and consent use the same layer scale as the shared navigation. */
+html body[data-site-page] .client-mobile-dock{z-index:95}
+html.client-menu-open body[data-site-page] #block-cookie-form{visibility:hidden}
+html body[data-site-page] .banner-news__item-category a{display:inline-flex;align-items:center;min-height:24px}
+
+/* Product section controls use native buttons while keeping their existing panels. */
+html body[data-site-page] .bookmark__tabs-item{padding-block:0}
+html body[data-site-page] .bookmark__tabs-link{
+ display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;
+ appearance:none;padding:10px 0;border:0;border-bottom:2px solid transparent;
+ background:transparent;color:inherit;font-family:inherit;font-size:16px;line-height:24px;text-align:start;
+}
+html body[data-site-page] .bookmark__tabs-link_active{border-bottom-color:var(--site-ink);font-weight:700}
+html body[data-site-page] [data-fulfillment-city]{display:inline-flex;align-items:center;min-height:24px}
+@media(max-width:800px){html body[data-site-page] [data-fulfillment-city]{min-height:44px}}
+@media(max-width:700px){
+ html body[data-site-page] :is(dialog,[role=dialog]) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px;line-height:24px}
+}
+/* One-column catalog cards follow their content instead of reserving desktop title rows. */
+@media(max-width:600px){
+ html body.client-catalog-theme[data-site-page] #main-content .catalog-previews .client-hit-card .m-product-visual{height:200px!important}
+ html body.client-catalog-theme[data-site-page] #main-content .catalog-previews .m-product-copy{padding:16px 20px!important}
+ html body.client-catalog-theme[data-site-page] #main-content .catalog-previews .m-product-copy h3{min-height:0!important}
+}
+/* The product dock has its own row above the same navigation used on every page. */
+@media(max-width:700px){
+ html body[data-site-page=product]{padding-bottom:calc(var(--site-bottom-nav-space) + var(--client-mobile-dock-height,116px))}
+ html body[data-site-page=product] .client-mobile-dock{bottom:var(--site-bottom-nav-space)}
+ html body[data-site-page=product] .client-mobile-dock .client-mobile-purchase-row{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:center;gap:12px;padding:12px 20px;
+ }
+ html body[data-site-page=product] .client-mobile-dock .client-mobile-warranty{
+  min-height:36px;padding:8px 20px;font-family:inherit;font-size:14px;line-height:20px;
+ }
+ html body[data-site-page=product] .client-mobile-dock .client-mobile-purchase-price{
+  margin:0;font-size:clamp(20px,6vw,24px);line-height:28px;letter-spacing:0;
+ }
+ html body[data-site-page=product] .client-mobile-dock .client-mobile-purchase .btn.client-mobile-purchase-buy{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;
+  min-height:48px!important;margin:0;padding:12px 16px;border:0;border-radius:999px!important;
+  font-family:inherit;font-size:14px;line-height:20px;letter-spacing:0;white-space:normal;
+ }
+}

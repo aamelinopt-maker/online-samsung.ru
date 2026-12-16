@@ -77,6 +77,7 @@
     } catch(e) { title.textContent='Для карты нужен интернет'; }
   }
   const $$ = s => [...document.querySelectorAll(s)];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const input=document.querySelector('#store-search');
   const results=document.querySelector('.shops-results');
   const overview=document.querySelector('.shops-overview');
@@ -115,7 +116,7 @@
   tabs.forEach((tab,i)=>{
     tab.addEventListener('click',()=>{
       city=tab.dataset.shopCity;tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===tab)));
-      input.value='';filter();tab.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+      input.value='';filter();tab.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduced.matches?'auto':'smooth'});
     });
     tab.addEventListener('keydown',e=>{
       let index;if(e.key==='ArrowRight')index=(i+1)%tabs.length;else if(e.key==='ArrowLeft')index=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')index=0;else if(e.key==='End')index=tabs.length-1;else return;
@@ -138,8 +139,8 @@
   });
   const prev=document.querySelector('.shops-cities-prev'),next=document.querySelector('.shops-cities-next');
   function arrows(){const max=strip.scrollWidth-strip.clientWidth;prev.hidden=max<=2||strip.scrollLeft<2;next.hidden=max<=2||strip.scrollLeft>=max-2;}
-  prev.onclick=()=>strip.scrollBy({left:-strip.clientWidth*.65,behavior:'smooth'});
-  next.onclick=()=>strip.scrollBy({left:strip.clientWidth*.65,behavior:'smooth'});
+  prev.onclick=()=>strip.scrollBy({left:-strip.clientWidth*.65,behavior:reduced.matches?'auto':'smooth'});
+  next.onclick=()=>strip.scrollBy({left:strip.clientWidth*.65,behavior:reduced.matches?'auto':'smooth'});
   strip.addEventListener('scroll',arrows,{passive:true});new ResizeObserver(arrows).observe(strip);document.fonts.ready.then(arrows);
   window.addEventListener('online',()=>{for(const [host] of states){if(!host.hidden&&host.getClientRects().length)showMap(host,host.id==='map-shops'?visibleStores():[host.closest('.shop-item')]);}});
   // Shared city is a header preference, independent of the stores page filter.
