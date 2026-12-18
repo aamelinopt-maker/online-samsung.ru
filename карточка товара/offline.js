@@ -76,7 +76,7 @@
     };
   }
   document.addEventListener('submit',e=>{
-    if(e.target.closest('.offline-dialog,.home-chrome'))return;
+    if(e.target.closest('.offline-dialog,.home-chrome,.site-search'))return;
     e.preventDefault();e.stopImmediatePropagation();
     show('Продолжить на сайте магазина','<a class="btn btn--dark" href="https://online-samsung.ru" target="_blank" rel="noopener">Перейти на сайт</a>');
   },true);

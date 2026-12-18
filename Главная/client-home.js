@@ -12,8 +12,6 @@
   Object.keys(state).forEach(key=>{state[key]=state[key].filter(product=>product&&currentProducts.has(product.id)).map(product=>({...currentProducts.get(product.id),...(key==='cart'?{quantity:Math.max(1,Math.trunc(Number(product.quantity)||1))}:{})}));});
   const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const reduce=matchMedia('(prefers-reduced-motion:reduce)');
-  const items=Object.values(products);
-  const uniqueItems=[...new Map(items.map(p=>[p.url,p])).values()];
   let modal,city='Москва';
   function sync(){
     $$('[data-favorite],[data-compare]').forEach(button=>{
@@ -42,10 +40,10 @@
       modal=document.createElement('dialog');modal.id='client-dialog';modal.className='client-dialog';modal.setAttribute('aria-labelledby','client-dialog-title');
       modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
       modal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();modal.close();}});
-      modal.addEventListener('close',()=>{if(modal.open)return;modal.replaceChildren();modal.removeAttribute('aria-labelledby');$$('#search-toggle,[data-favorites-open],[data-compare-open]').forEach(el=>el.setAttribute('aria-expanded','false'));});
+      modal.addEventListener('close',()=>{if(modal.open)return;modal.replaceChildren();modal.removeAttribute('aria-labelledby');$$('[data-favorites-open],[data-compare-open]').forEach(el=>el.setAttribute('aria-expanded','false'));});
       document.body.append(modal);
       autoplayObserver.observe(modal,{attributes:true,attributeFilter:['open']});
-      $$('#search-toggle,[data-favorites-open],[data-compare-open]').forEach(el=>el.setAttribute('aria-controls','client-dialog'));
+      $$('[data-favorites-open],[data-compare-open]').forEach(el=>el.setAttribute('aria-controls','client-dialog'));
     }
     modal.innerHTML='<div class="client-dialog-header"><h2 id="client-dialog-title"></h2><button type="button" class="client-close" aria-label="Закрыть">×</button></div><div class="client-dialog-content"></div>';
     modal.setAttribute('aria-labelledby','client-dialog-title');
@@ -103,13 +101,7 @@
   }
   function toggle(p,key){const found=state[key].some(x=>x.id===p.id);state[key]=found?state[key].filter(x=>x.id!==p.id):[...state[key],p];save();if(key==='favorites')notify(found?'Удалено из избранного':'Добавлено в избранное в этом браузере');}
   function search(query=''){
-    show('Поиск товаров','<label for="client-search">Товары с главной страницы</label><input type="search" id="client-search" autocomplete="off" autofocus placeholder="Например, Galaxy"><div class="client-search-results" aria-live="polite"></div>');
-    const input=$('input',modal),result=$('.client-search-results',modal);
-    input.oninput=()=>{
-      const q=input.value.trim().toLocaleLowerCase('ru'),found=q?uniqueItems.filter(p=>p.title.toLocaleLowerCase('ru').includes(q)):[];
-      result.innerHTML=q?(found.length?found.slice(0,20).map(p=>'<article class="client-list-row">'+productImage(p,'')+'<div><h3><a href="'+escape(p.url)+'">'+escape(p.title)+'</a></h3><p class="client-list-price">'+escape(p.price)+'</p></div></article>').join(''):'<p>Товары не найдены.</p>'):'';
-    };
-    input.value=query;input.oninput();if(document.activeElement!==input)input.focus({preventScroll:true});
+    window.samsungSiteSearch.open(query);
   }
   function chooseCity(){
     show('Ваш город '+city+'?','<form id="client-city-form"><label>Название города<input name="city" value="'+escape(city)+'" maxlength="80" required></label><button class="button button-dark" type="submit">Да</button><p>Стоимость и сроки доставки зависят от города.</p></form>');
@@ -128,7 +120,7 @@
     else if(el.hasAttribute('data-accept-cookies')){safe.set('cookies',true);$('#block-cookie-form').hidden=true;}
     else if(el.hasAttribute('data-login'))show('Личный кабинет','<p>Войдите в аккаунт на online-samsung.ru.</p><a class="button button-dark" href="https://online-samsung.ru/user/login" target="_blank" rel="noopener">Войти <span aria-hidden="true">↗</span></a>');
     else handled=false;
-    if(handled){e.preventDefault();if(el.matches('#search-toggle,[data-favorites-open],[data-compare-open]'))el.setAttribute('aria-expanded','true');}
+    if(handled){e.preventDefault();if(el.matches('[data-favorites-open],[data-compare-open]'))el.setAttribute('aria-expanded','true');}
   });
   document.addEventListener('submit',e=>{
     if(e.target.matches('.footer__search')){e.preventDefault();search($('input',e.target).value);}
@@ -374,7 +366,7 @@
     heroPause.setAttribute('aria-label',paused?'Продолжить слайдер':'Остановить слайдер');
   }
   function autoplay(){
-    const blocked=paused||reduce.matches||!heroInView||document.hidden||modal?.open||!menu.hidden||activeMega||heroStage.contains(document.activeElement);
+    const blocked=paused||reduce.matches||!heroInView||document.hidden||modal?.open||window.samsungSiteSearch?.isOpen||window.samsungSiteSearch?.isOpen||window.samsungSiteSearch?.isOpen||window.samsungSiteSearch?.isOpen||window.samsungSiteSearch?.isOpen||!menu.hidden||activeMega||heroStage.contains(document.activeElement);
     heroStage.dataset.playing=String(!blocked);syncPause();
     if(!heroProgress)return;
     if(blocked)heroProgress.pause();
@@ -394,6 +386,7 @@
   heroStage.addEventListener('focusin',autoplay);
   heroStage.addEventListener('focusout',()=>setTimeout(autoplay,0));
   document.addEventListener('visibilitychange',autoplay);
+  document.addEventListener('site-search:toggle',autoplay);
   reduce.addEventListener('change',autoplay);
   // Only menus and the dialog can pause autoplay; product/FAQ mutations cannot.
   const autoplayObserver=new MutationObserver(autoplay);

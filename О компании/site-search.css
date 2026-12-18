@@ -1,0 +1,91 @@
+/* Shared Samsung search: an anchored panel below the existing site header. */
+dialog.site-search {
+  position: fixed;
+  inset: auto 0 auto;
+  top: var(--site-search-top, 0px);
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: var(--site-search-height, 100dvh);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-bottom: 1px solid #e4e4e7;
+  border-radius: 0;
+  background: #fff;
+  color: #171717;
+  font: 16px/1.5 ClientSamsungOne, SamsungOne, Arial, sans-serif;
+  text-align: left;
+  box-shadow: none;
+}
+dialog.site-search:not([open]) { display: none; }
+dialog.site-search::backdrop {
+  background: linear-gradient(to bottom, transparent var(--site-search-top, 0px), #0004 var(--site-search-top, 0px));
+}
+dialog.site-search *, dialog.site-search *::before, dialog.site-search *::after { box-sizing: border-box; }
+dialog.site-search [hidden] { display: none !important; }
+dialog.site-search .site-search__inner { width: min(100%, 1440px); margin: 0 auto; padding: 0 32px 32px; }
+dialog.site-search .site-search__toolbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 24px 0; background: #fff; }
+dialog.site-search .site-search__form { display: flex; align-items: center; flex: 1; min-width: 0; height: 48px; margin: 0; border: 1px solid #aeb0b6; border-radius: 12px; overflow: hidden; }
+dialog.site-search .site-search__form:focus-within { border-color: #171717; box-shadow: inset 0 0 0 1px #171717; }
+dialog.site-search .site-search__glass { flex: 0 0 20px; width: 20px; height: 20px; margin-left: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+dialog.site-search .site-search__input { display: block; flex: 1; width: 100%; min-width: 0; height: 100%; padding: 0 12px; border: 0; border-radius: 0; background: transparent; color: #171717; font: inherit; font-size: 16px; box-shadow: none; }
+dialog.site-search .site-search__input::placeholder { color: #707278; opacity: 1; }
+/* The surrounding form supplies the visible 2px focus ring for this input. */
+dialog.site-search #site-search-input:focus-visible { outline: 0 !important; }
+dialog.site-search .site-search__submit { align-self: stretch; min-width: 104px; margin: 0; padding: 0 24px; border: 0; border-radius: 0; background: #000; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+dialog.site-search .site-search__submit:hover { background: #252525; }
+dialog.site-search .site-search__close { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #f5f5f7; color: #171717; cursor: pointer; }
+dialog.site-search .site-search__close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+dialog.site-search .site-search__close:hover { background: #e4e4e7; }
+dialog.site-search :is(button,a):focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+dialog.site-search .site-search__submit:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+dialog.site-search .site-search__body { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 32px; }
+dialog.site-search .site-search__aside { min-width: 0; padding-right: 28px; border-right: 1px solid #e4e4e7; }
+dialog.site-search .site-search__heading { margin: 0 0 16px; color: #171717; font: 700 18px/1.4 ClientSamsungOne, SamsungOne, Arial, sans-serif; }
+dialog.site-search .site-search__history { margin-bottom: 24px; }
+dialog.site-search .site-search__history-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+dialog.site-search .site-search__history-heading .site-search__heading { font-size: 14px; color: #606268; }
+dialog.site-search .site-search__clear-history { min-height: 32px; padding: 0; border: 0; background: transparent; color: #606268; font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+dialog.site-search .site-search__queries { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+dialog.site-search .site-search__query { display: block; width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-radius: 0; background: transparent; color: #171717; font: inherit; font-size: 15px; line-height: 22px; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+dialog.site-search .site-search__query:hover { text-decoration: underline; text-underline-offset: 4px; }
+dialog.site-search .site-search__results { min-width: 0; }
+dialog.site-search .site-search__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+dialog.site-search .site-search__product { display: grid; grid-template-rows: 144px minmax(66px, auto) 20px auto; align-content: start; gap: 8px; min-width: 0; color: #171717; text-decoration: none; }
+dialog.site-search .site-search__image { display: block; width: 100%; height: 144px; max-width: 100%; object-fit: contain; margin: 0 0 8px; }
+dialog.site-search .site-search__name { margin: 0; color: #171717; font: 700 15px/22px ClientSamsungOne, SamsungOne, Arial, sans-serif; }
+dialog.site-search .site-search__product:hover .site-search__name { text-decoration: underline; text-underline-offset: 3px; }
+dialog.site-search .site-search__color { margin: 0; color: #606268; font-size: 13px; line-height: 20px; }
+dialog.site-search .site-search__prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+dialog.site-search .site-search__price { color: #171717; font-size: 20px; font-weight: 700; line-height: 28px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+dialog.site-search .site-search__old-price { color: #606268; font-size: 13px; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+dialog.site-search .site-search__empty { margin: 0; padding: 24px 0; color: #606268; font: inherit; }
+dialog.site-search .site-search__all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; color: #171717; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+dialog.site-search .site-search__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 1100px) {
+  dialog.site-search .site-search__body { grid-template-columns: 208px minmax(0, 1fr); gap: 24px; }
+  dialog.site-search .site-search__aside { padding-right: 20px; }
+  dialog.site-search .site-search__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 700px) {
+  dialog.site-search .site-search__inner { padding: 0 20px 24px; }
+  dialog.site-search .site-search__toolbar { gap: 8px; padding: 16px 0; }
+  dialog.site-search .site-search__submit { min-width: 72px; padding: 0 14px; font-size: 14px; }
+  dialog.site-search .site-search__glass { margin-left: 12px; flex-basis: 18px; width: 18px; height: 18px; }
+  dialog.site-search .site-search__input { padding: 0 8px; }
+  dialog.site-search .site-search__close { background: transparent; }
+  dialog.site-search .site-search__body { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  dialog.site-search .site-search__aside { padding: 0 0 16px; border-right: 0; border-bottom: 1px solid #e4e4e7; }
+  dialog.site-search .site-search__queries { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  dialog.site-search .site-search__query { font-size: 14px; line-height: 20px; }
+  dialog.site-search .site-search__heading { margin-bottom: 12px; font-size: 17px; }
+  dialog.site-search .site-search__history { margin-bottom: 16px; }
+  dialog.site-search .site-search__grid { gap: 24px 16px; }
+  dialog.site-search .site-search__product { grid-template-rows: 128px minmax(66px, auto) 20px auto; }
+  dialog.site-search .site-search__image { height: 128px; }
+  dialog.site-search .site-search__name { font-size: 14px; line-height: 20px; }
+  dialog.site-search .site-search__price { font-size: 18px; line-height: 24px; }
+}

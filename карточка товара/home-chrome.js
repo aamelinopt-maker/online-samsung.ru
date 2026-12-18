@@ -9,7 +9,7 @@
   const items=[...new Map(products.map(p=>[p.id,p])).values()];
   const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ui=()=>window.samsungOffline;
-  const panelTriggers=$$('[data-home-chrome] :is(#search-toggle,[data-favorites-open],[data-compare-open]),[data-mobile-bottom-nav] [data-favorites-open]');
+  const panelTriggers=$$('[data-home-chrome] :is([data-favorites-open],[data-compare-open]),[data-mobile-bottom-nav] [data-favorites-open]');
   let modal;
   function show(title,body){
     if(!modal){
@@ -38,10 +38,7 @@
     $$('[data-remove]',modal).forEach(el=>el.onclick=()=>{ui().changeList(key,el.dataset.remove);sync();listView(key);});
   }
   function search(query=''){
-    show('Поиск товаров','<label for="client-search">Товары магазина</label><input type="search" id="client-search" autocomplete="off" autofocus placeholder="Например, Galaxy"><div class="client-search-results" aria-live="polite"></div>');
-    const input=$('input',modal),result=$('.client-search-results',modal);
-    input.oninput=()=>{const q=input.value.trim().toLocaleLowerCase('ru'),found=q?items.filter(p=>p.title.toLocaleLowerCase('ru').includes(q)):[];result.innerHTML=q?(found.length?found.slice(0,20).map(p=>'<article class="client-list-row">'+productImage(p,'')+'<div><h3><a href="'+escape(p.url)+'">'+escape(p.title)+'</a></h3><p class="client-list-price">'+escape(p.price)+'</p></div></article>').join(''):'<p>Товары не найдены.</p>'):'';};
-    input.value=query;input.oninput();if(document.activeElement!==input)input.focus({preventScroll:true});
+    window.samsungSiteSearch.open(query);
   }
   document.addEventListener('click',e=>{
     const el=e.target.closest('button,a');if(!el||!el.closest('.home-chrome')||el.closest('.client-dialog'))return;
@@ -52,7 +49,7 @@
     else if(el.hasAttribute('data-city-open'))window.samsungFulfillment.chooseCity();
     else if(el.hasAttribute('data-login'))show('Личный кабинет','<p>Войдите в аккаунт на online-samsung.ru.</p><a class="button button-dark" href="https://online-samsung.ru/user/login" target="_blank" rel="noopener">Войти <span aria-hidden="true">↗</span></a>');
     else handled=false;
-    if(handled){e.preventDefault();if(el.matches('#search-toggle,[data-favorites-open],[data-compare-open]'))el.setAttribute('aria-expanded','true');}
+    if(handled){e.preventDefault();if(el.matches('[data-favorites-open],[data-compare-open]'))el.setAttribute('aria-expanded','true');}
   });
   document.addEventListener('submit',e=>{if(e.target.matches('[data-home-footer] .footer__search')){e.preventDefault();search($('input',e.target).value);}});
   const menuButton=$('#menu-toggle'),menu=$('#mobile-nav');
