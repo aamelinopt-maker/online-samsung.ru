@@ -13,6 +13,21 @@
     syncStickyTitle();
     new MutationObserver(syncStickyTitle).observe(productHeading, {childList:true, subtree:true, characterData:true});
   }
+  // Keep the full product name while separating its selected configuration visually.
+  const headingMemory = productHeading?.querySelector('[data-title-memory]');
+  const headingColor = productHeading?.querySelector('[data-title-color]');
+  function selectedLabel(selector) {
+    const input = page.querySelector(selector);
+    return (input?.getAttribute('aria-label') || input?.labels?.[0]?.querySelector('[title]')?.title || input?.labels?.[0]?.textContent || '').trim();
+  }
+  function syncHeadingSelection() {
+    const memory = selectedLabel('.good-page__memory-list input:checked');
+    const color = selectedLabel('.good-page__colors-list input:checked');
+    if (headingMemory && memory && headingMemory.textContent !== memory) headingMemory.textContent = memory;
+    if (headingColor && color && headingColor.textContent !== color) headingColor.textContent = color;
+  }
+  syncHeadingSelection();
+  document.addEventListener('samsung:variant-change', syncHeadingSelection);
   // Independent columns avoid holes below shorter specification cards.
   const specifications = page.querySelector('#characteristics .client-grouped-specs');
   if (specifications) {
@@ -154,10 +169,7 @@
   mobilePurchase.className = 'client-mobile-purchase';
   mobilePurchase.setAttribute('role', 'region');
   mobilePurchase.setAttribute('aria-label', 'Покупка товара');
-  mobilePurchase.innerHTML = '<button type="button" class="client-mobile-warranty" aria-haspopup="dialog"></button><div class="client-mobile-purchase-row"><strong class="client-mobile-purchase-price"></strong><button type="button" class="btn btn--dark client-mobile-purchase-buy">Купить</button></div>';
-  const mobileWarranty = mobilePurchase.querySelector('.client-mobile-warranty');
-  mobileWarranty.innerHTML = warrantySummary.innerHTML;
-  mobileWarranty.addEventListener('click', showMobileWarranty);
+  mobilePurchase.innerHTML = '<div class="client-mobile-purchase-row"><strong class="client-mobile-purchase-price"></strong><button type="button" class="btn btn--dark client-mobile-purchase-buy">Купить</button></div>';
   warrantySummary.addEventListener('click', event => {
     if (!mobileLayout.matches) return;
     event.preventDefault();
