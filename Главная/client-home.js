@@ -366,7 +366,7 @@
     heroPause.setAttribute('aria-label',paused?'Продолжить слайдер':'Остановить слайдер');
   }
   function autoplay(){
-    const blocked=paused||reduce.matches||!heroInView||document.hidden||modal?.open||window.samsungSiteSearch?.isOpen||window.samsungSiteSearch?.isOpen||window.samsungSiteSearch?.isOpen||window.samsungSiteSearch?.isOpen||window.samsungSiteSearch?.isOpen||!menu.hidden||activeMega||heroStage.contains(document.activeElement);
+    const blocked=paused||reduce.matches||!heroInView||document.hidden||modal?.open||window.samsungSiteSearch?.isOpen||!menu.hidden||activeMega||heroStage.contains(document.activeElement);
     heroStage.dataset.playing=String(!blocked);syncPause();
     if(!heroProgress)return;
     if(blocked)heroProgress.pause();

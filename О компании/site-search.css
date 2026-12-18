@@ -1,4 +1,5 @@
 /* Shared Samsung search: an anchored panel below the existing site header. */
+html:has(dialog.site-search[open]) { overflow: hidden; }
 dialog.site-search {
   position: fixed;
   inset: auto 0 auto;
